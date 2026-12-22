@@ -6,75 +6,462 @@
   <meta name="theme-color" content="#10172a">
   <title>Password Security and Ethical System</title>
   <style>
-    :root { color-scheme: dark; --bg:#10172a; --panel:#18233f; --line:#29375b; --accent:#67e8f9; --text:#eef4ff; --muted:#aebbd6; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; font-family:Inter,system-ui,-apple-system,sans-serif; color:var(--text); background:radial-gradient(circle at top,#1d315e 0,var(--bg) 55%); }
-    nav { display:flex; align-items:center; justify-content:space-between; padding:1rem 5%; border-bottom:1px solid var(--line); background:rgba(16,23,42,.78); backdrop-filter:blur(12px); }
-    nav strong { color:var(--accent); }
-    main { width:min(1040px,92%); margin:3rem auto; }
-    .hero { display:grid; grid-template-columns:1.15fr .85fr; gap:2rem; align-items:center; }
-    h1 { font-size:clamp(2.2rem,6vw,4.6rem); line-height:.98; margin:.2em 0; }
-    h1 span { color:var(--accent); }
-    .muted { color:var(--muted); line-height:1.7; }
-    .panel { background:rgba(24,35,63,.94); border:1px solid var(--line); border-radius:18px; padding:1.35rem; box-shadow:0 20px 60px rgba(0,0,0,.22); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin-top:1.5rem; }
-    label { display:block; margin:.8rem 0 .4rem; font-weight:700; }
-    input { width:100%; border:1px solid var(--line); border-radius:9px; padding:.82rem; background:#0d1428; color:var(--text); font:inherit; }
-    button { border:0; border-radius:9px; padding:.75rem 1rem; background:var(--accent); color:#10213d; font-weight:800; cursor:pointer; }
-    .meter { height:9px; margin-top:.8rem; border-radius:99px; background:#0d1428; overflow:hidden; }
-    .meter div { height:100%; width:0; transition:.25s; background:#ef4444; }
-    .status { min-height:1.5em; margin:.8rem 0 0; font-weight:800; }
-    .tips { margin-top:2rem; }
-    .tip { padding:1.2rem; border:1px solid var(--line); border-radius:14px; background:rgba(24,35,63,.68); }
-    @media (max-width:760px) { .hero { grid-template-columns:1fr; } }
+    :root {
+      color-scheme: dark;
+      --bg: #10172a;
+      --panel: #18233f;
+      --line: #29375b;
+      --accent: #67e8f9;
+      --text: #eef4ff;
+      --muted: #aebbd6;
+      --good: #4ade80;
+      --warn: #fbbf24;
+      --bad: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, #1d315e 0, var(--bg) 55%);
+    }
+    a { color: var(--accent); }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      overflow-x: auto;
+      padding: .9rem 4%;
+      border-bottom: 1px solid var(--line);
+      background: rgba(16, 23, 42, .94);
+      backdrop-filter: blur(12px);
+      white-space: nowrap;
+    }
+    nav a { font-size: .9rem; text-decoration: none; }
+    nav strong { margin-right: auto; color: var(--accent); }
+    main { width: min(1120px, 92%); margin: 2.5rem auto 4rem; }
+    h1 { margin: .2em 0; font-size: clamp(2.25rem, 6vw, 4.6rem); line-height: 1; }
+    h1 span { color: var(--accent); }
+    h2 { margin-top: 0; }
+    h3 { margin-bottom: .4rem; }
+    p, li { color: var(--muted); line-height: 1.7; }
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 1.5rem; align-items: center; }
+    .panel, .tile {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(24, 35, 63, .92);
+      box-shadow: 0 16px 45px rgba(0, 0, 0, .16);
+    }
+    .panel { padding: 1.4rem; }
+    .tile { padding: 1.2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+    .section { margin-top: 2.5rem; }
+    .eyebrow { color: var(--accent); font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .muted { color: var(--muted); }
+    .notice { border-left: 4px solid var(--warn); padding: .8rem 1rem; background: rgba(251, 191, 36, .08); }
+    label { display: block; margin: .85rem 0 .4rem; font-weight: 700; }
+    input, textarea, select {
+      width: 100%;
+      padding: .8rem;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #0d1428;
+      color: var(--text);
+      font: inherit;
+    }
+    input[type="checkbox"] { width: auto; accent-color: var(--accent); }
+    .checks { display: flex; flex-wrap: wrap; gap: .8rem 1rem; }
+    .checks label { display: flex; align-items: center; gap: .45rem; margin: .7rem 0; }
+    button, .button {
+      display: inline-block;
+      border: 0;
+      border-radius: 9px;
+      padding: .72rem 1rem;
+      background: var(--accent);
+      color: #10213d;
+      font: inherit;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    button.secondary, .button.secondary { border: 1px solid var(--line); background: #202f50; color: var(--text); }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
+    .status { min-height: 1.6em; font-weight: 750; }
+    .meter { height: 9px; overflow: hidden; border-radius: 99px; background: #0d1428; }
+    .meter div { width: 0; height: 100%; transition: width .2s ease; }
+    .good { color: var(--good); }
+    .warn { color: var(--warn); }
+    .bad { color: var(--bad); }
+    .quiz-question { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .quiz-question label { display: flex; gap: .6rem; align-items: flex-start; font-weight: 500; }
+    .quiz-question input { flex: 0 0 auto; width: auto; margin-top: .35rem; }
+    footer { padding: 1.5rem 4%; border-top: 1px solid var(--line); color: var(--muted); text-align: center; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; }
+      nav strong { margin-right: .2rem; }
+    }
   </style>
 </head>
 <body>
-  <nav><strong>Password Security</strong><span>Ethical & safe</span></nav>
-  <main>
+  <nav aria-label="Main navigation">
+    <strong>Password Security</strong>
+    <a href="#password-checker">Checker</a>
+    <a href="#password-generator">Generator</a>
+    <a href="#encryption">Encryption</a>
+    <a href="#hacking-awareness">Hacking</a>
+    <a href="#phishing-awareness">Phishing</a>
+    <a href="#identifying-phishing">Identify phishing</a>
+    <a href="#security-tips">Security tips</a>
+    <a href="#safety-quiz">Quiz</a>
+    <a href="#accounts">Accounts & admin</a>
+  </nav>
+
+  <main id="home">
     <section class="hero">
       <div>
-        <p class="muted">Digital protection toolkit</p>
+        <p class="eyebrow">Digital protection toolkit</p>
         <h1>Secure every <span>password.</span></h1>
-        <p class="muted">Check password strength, generate strong credentials, and learn the warning signs of phishing.</p>
+        <p>Check password strength, generate strong credentials, encrypt text in your browser, and learn to recognize online threats.</p>
+        <div class="actions">
+          <a class="button" href="#password-checker">Explore tools</a>
+          <a class="button secondary" href="#security-tips">Learn safer habits</a>
+        </div>
       </div>
       <div class="panel">
-        <h2>Password checker</h2>
-        <label for="password">Test a password</label>
-        <input id="password" type="password" autocomplete="new-password" placeholder="Enter a password">
-        <div class="meter" aria-hidden="true"><div id="meter"></div></div>
-        <p id="status" class="status" aria-live="polite">Enter a password to begin</p>
+        <h2>Everything from the project</h2>
+        <p>Password checker and generator, encryption, hacking and phishing awareness, phishing identification, security tips, safety quiz, plus notes about the account and admin features.</p>
+        <p class="notice">Password tools run locally in your browser. Passwords and text are not sent to a server.</p>
       </div>
     </section>
 
-    <section class="grid tips">
-      <article class="tip"><h2>Password generator</h2><p class="muted">Create a random strong password in your browser.</p><button id="generate" type="button">Generate password</button><label for="generated">Generated</label><input id="generated" readonly></article>
-      <article class="tip"><h2>Recognize phishing</h2><p class="muted">Never share passwords or one-time codes. Verify requests through an official channel.</p></article>
-      <article class="tip"><h2>Stay protected</h2><p class="muted">Use unique passwords, enable multi-factor authentication, and keep software updated.</p></article>
+    <section class="section" aria-label="Feature directory">
+      <div class="grid">
+        <article class="tile"><h3>Password checker</h3><p>Check the same length and character requirements used by the application.</p><a href="#password-checker">Open checker →</a></article>
+        <article class="tile"><h3>Password generator</h3><p>Create a random password using your chosen length and character sets.</p><a href="#password-generator">Open generator →</a></article>
+        <article class="tile"><h3>Encryption</h3><p>Encrypt and decrypt text with a passphrase in this browser.</p><a href="#encryption">Open encryption →</a></article>
+        <article class="tile"><h3>Awareness & learning</h3><p>Hacking awareness, phishing guidance, security tips, and a safety quiz.</p><a href="#hacking-awareness">Explore learning →</a></article>
+      </div>
+    </section>
+
+    <section class="section panel" id="password-checker">
+      <p class="eyebrow">Tool</p>
+      <h2>Password Checker</h2>
+      <p>Type a password to evaluate it locally. The app's registration rules require 8–128 characters, an uppercase letter, a lowercase letter, a number, and a special character.</p>
+      <label for="password">Password</label>
+      <input id="password" type="password" maxlength="128" autocomplete="new-password" placeholder="Password stays in this browser">
+      <div class="meter" aria-hidden="true"><div id="password-meter"></div></div>
+      <p id="password-status" class="status" aria-live="polite">Enter a password to check it.</p>
+      <ul id="password-rules">
+        <li data-rule="length">8–128 characters</li>
+        <li data-rule="upper">At least one uppercase letter</li>
+        <li data-rule="lower">At least one lowercase letter</li>
+        <li data-rule="number">At least one number</li>
+        <li data-rule="special">At least one special character</li>
+      </ul>
+    </section>
+
+    <section class="section panel" id="password-generator">
+      <p class="eyebrow">Tool</p>
+      <h2>Password Generator</h2>
+      <p>Generated passwords use the browser's cryptographically secure random number generator and are never saved.</p>
+      <label for="password-length">Length (8–128)</label>
+      <input id="password-length" type="number" min="8" max="128" value="20">
+      <div class="checks" aria-label="Character sets">
+        <label><input type="checkbox" id="gen-upper" checked> Uppercase</label>
+        <label><input type="checkbox" id="gen-lower" checked> Lowercase</label>
+        <label><input type="checkbox" id="gen-number" checked> Numbers</label>
+        <label><input type="checkbox" id="gen-symbol" checked> Special characters</label>
+      </div>
+      <div class="actions"><button type="button" id="generate">Generate password</button><button type="button" class="secondary" id="copy-password">Copy</button></div>
+      <label for="generated-password">Generated password</label>
+      <input id="generated-password" readonly autocomplete="off">
+      <p id="generator-status" class="status" aria-live="polite"></p>
+    </section>
+
+    <section class="section panel" id="encryption">
+      <p class="eyebrow">Tool</p>
+      <h2>Text Encryption & Decryption</h2>
+      <p>Encrypt text with a passphrase using AES-GCM in your browser. Keep the passphrase: it cannot be recovered. This browser format is not compatible with ciphertext created by the Flask app's Fernet key.</p>
+      <label for="encryption-text">Text or encrypted value (max 5,000 characters)</label>
+      <textarea id="encryption-text" rows="5" maxlength="5000" placeholder="Enter text to encrypt or a PFT1 value to decrypt"></textarea>
+      <label for="encryption-passphrase">Passphrase</label>
+      <input id="encryption-passphrase" type="password" autocomplete="new-password" placeholder="Use a strong, memorable passphrase">
+      <div class="actions"><button type="button" id="encrypt">Encrypt</button><button type="button" class="secondary" id="decrypt">Decrypt</button></div>
+      <p id="encryption-status" class="status" aria-live="polite"></p>
+      <label for="encryption-result">Result</label>
+      <textarea id="encryption-result" rows="5" readonly></textarea>
+    </section>
+
+    <section class="section panel" id="hacking-awareness">
+      <p class="eyebrow">Learn</p>
+      <h2>Hacking Awareness</h2>
+      <p>Ethical security starts with permission. Only test systems you own or are explicitly authorized to assess; unauthorized access can harm people and break the law.</p>
+      <ul>
+        <li>Keep operating systems, browsers, and applications updated.</li>
+        <li>Download software only from trusted, verified sources.</li>
+        <li>Use unique passwords and enable multi-factor authentication.</li>
+        <li>Back up important files and report suspicious activity through the proper channel.</li>
+        <li>Never probe or access another person's account or system without consent.</li>
+      </ul>
+    </section>
+
+    <section class="section panel" id="phishing-awareness">
+      <p class="eyebrow">Learn</p>
+      <h2>Phishing Awareness</h2>
+      <p>Phishing messages impersonate people or organizations to trick you into sharing information, opening harmful files, or visiting a fake website.</p>
+      <ul>
+        <li>Be cautious of urgent threats, prizes, invoices, or unexpected attachments.</li>
+        <li>Check the full sender address; display names can be forged.</li>
+        <li>Do not enter credentials after following an unexpected link.</li>
+        <li>Never share passwords, recovery codes, or one-time verification codes by message.</li>
+        <li>Report suspicious messages using your organization's or provider's reporting process.</li>
+      </ul>
+    </section>
+
+    <section class="section panel" id="identifying-phishing">
+      <p class="eyebrow">Learn</p>
+      <h2>Identifying Phishing</h2>
+      <ol>
+        <li><strong>Pause:</strong> urgency or secrecy is a reason to slow down, not to act faster.</li>
+        <li><strong>Inspect:</strong> read the sender address and destination domain carefully; look for misspellings and lookalike characters.</li>
+        <li><strong>Verify separately:</strong> contact the person or organization using a known phone number or website, not the message's link or number.</li>
+        <li><strong>Protect credentials:</strong> navigate to the official site yourself and never disclose a password or one-time code in response to a message.</li>
+        <li><strong>Report:</strong> use the platform's report feature and delete the message after preserving any evidence your organization needs.</li>
+      </ol>
+    </section>
+
+    <section class="section panel" id="security-tips">
+      <p class="eyebrow">Learn</p>
+      <h2>Security Tips</h2>
+      <div class="grid">
+        <article class="tile"><h3>Use unique passwords</h3><p>A password manager helps create and remember a different strong password for every account.</p></article>
+        <article class="tile"><h3>Turn on MFA</h3><p>Multi-factor authentication adds a second check. Prefer passkeys or authenticator apps when available.</p></article>
+        <article class="tile"><h3>Keep things current</h3><p>Install security updates promptly and remove apps or browser extensions you no longer use.</p></article>
+        <article class="tile"><h3>Prepare for recovery</h3><p>Keep backups and recovery methods secure, current, and separate from the account they protect.</p></article>
+        <article class="tile"><h3>Think before clicking</h3><p>Verify unexpected requests out-of-band. Do not open suspicious attachments or links.</p></article>
+        <article class="tile"><h3>Protect your devices</h3><p>Use a screen lock, avoid untrusted networks for sensitive work, and sign out of shared devices.</p></article>
+      </div>
+    </section>
+
+    <section class="section panel" id="safety-quiz">
+      <p class="eyebrow">Practice</p>
+      <h2>Safety Quiz</h2>
+      <p>Choose one answer for each question, then check your score.</p>
+      <form id="quiz">
+        <div class="quiz-question">
+          <h3>1. An unexpected email asks for your password. What should you do?</h3>
+          <label><input type="radio" name="q1" value="a"> Reply with the password so the sender can verify you.</label>
+          <label><input type="radio" name="q1" value="b"> Verify the request through an official channel and report the message.</label>
+        </div>
+        <div class="quiz-question">
+          <h3>2. What is the best password practice?</h3>
+          <label><input type="radio" name="q2" value="a"> Reuse one memorable password everywhere.</label>
+          <label><input type="radio" name="q2" value="b"> Use unique passwords, ideally managed with a password manager.</label>
+        </div>
+        <div class="quiz-question">
+          <h3>3. A message says your account will close in five minutes unless you click a link. What is a safer response?</h3>
+          <label><input type="radio" name="q3" value="a"> Open the official website yourself to check your account.</label>
+          <label><input type="radio" name="q3" value="b"> Click quickly before the deadline.</label>
+        </div>
+        <div class="quiz-question">
+          <h3>4. When is it okay to test a computer system for weaknesses?</h3>
+          <label><input type="radio" name="q4" value="a"> Whenever it is connected to the internet.</label>
+          <label><input type="radio" name="q4" value="b"> Only when you own it or have explicit authorization.</label>
+        </div>
+        <div class="quiz-question">
+          <h3>5. What does multi-factor authentication do?</h3>
+          <label><input type="radio" name="q5" value="a"> Adds another verification step beyond the password.</label>
+          <label><input type="radio" name="q5" value="b"> Makes it safe to share your password with support.</label>
+        </div>
+        <div class="actions"><button type="submit">Check answers</button><button type="reset" class="secondary">Try again</button></div>
+      </form>
+      <p id="quiz-result" class="status" aria-live="polite"></p>
+    </section>
+
+    <section class="section panel" id="accounts">
+      <p class="eyebrow">Project features</p>
+      <h2>Registration, Login & Admin Dashboard</h2>
+      <p>The Flask project also includes account registration, password-hash authentication, logout, role-protected admin access, a user list, and a login activity log.</p>
+      <p class="notice">These features require the Python server and SQLite database. GitHub Pages only hosts static files, so it cannot register accounts, authenticate users, or show real admin records. This page does not imitate login or store credentials. Run the Flask app to use those backend features.</p>
+      <p>For the Python app, install <code>requirements.txt</code> and run <code>python app.py</code> in the project environment.</p>
     </section>
   </main>
+
+  <footer>Password Security and Ethical System · Browser tools run locally; use authorized systems only.</footer>
+
   <script>
-    const password = document.getElementById('password');
-    const meter = document.getElementById('meter');
-    const status = document.getElementById('status');
-    password.addEventListener('input', () => {
-      const value = password.value;
-      if (!value) { meter.style.width='0'; status.textContent='Enter a password to begin'; return; }
-      const checks = [value.length >= 12, /[A-Z]/.test(value), /[a-z]/.test(value), /\d/.test(value), /[^A-Za-z0-9]/.test(value)];
-      const score = checks.filter(Boolean).length;
-      const labels = ['Very weak','Weak','Fair','Good','Strong','Very strong'];
-      const colors = ['#ef4444','#f97316','#eab308','#84cc16','#22c55e','#67e8f9'];
-      meter.style.width = `${score * 20}%`;
-      meter.style.background = colors[score];
-      status.textContent = labels[score];
-      status.style.color = colors[score];
+    const passwordInput = document.getElementById('password');
+    const passwordStatus = document.getElementById('password-status');
+    const passwordMeter = document.getElementById('password-meter');
+    const passwordChecks = [
+      ['length', value => value.length >= 8 && value.length <= 128],
+      ['upper', value => /[A-Z]/.test(value)],
+      ['lower', value => /[a-z]/.test(value)],
+      ['number', value => /[0-9]/.test(value)],
+      ['special', value => /[^A-Za-z0-9]/.test(value)]
+    ];
+
+    passwordInput.addEventListener('input', () => {
+      const value = passwordInput.value;
+      const passed = passwordChecks.filter(([, check]) => check(value)).length;
+      document.querySelectorAll('#password-rules [data-rule]').forEach(rule => {
+        const valid = passwordChecks.find(([name]) => name === rule.dataset.rule)[1](value);
+        rule.className = value ? (valid ? 'good' : 'bad') : '';
+      });
+      passwordMeter.style.width = `${passed * 20}%`;
+      passwordMeter.style.background = passed === 5 ? 'var(--good)' : passed >= 3 ? 'var(--warn)' : 'var(--bad)';
+      passwordStatus.textContent = value ? (passed === 5 ? 'Strong password' : passed >= 3 ? 'Moderate password' : 'Weak password') : 'Enter a password to check it.';
+      passwordStatus.className = `status ${value ? (passed === 5 ? 'good' : passed >= 3 ? 'warn' : 'bad') : ''}`;
     });
 
+    const randomIndex = length => {
+      const max = Math.floor(0x100000000 / length) * length;
+      const value = new Uint32Array(1);
+      do { crypto.getRandomValues(value); } while (value[0] >= max);
+      return value[0] % length;
+    };
     document.getElementById('generate').addEventListener('click', () => {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*';
-      const bytes = new Uint32Array(24);
-      crypto.getRandomValues(bytes);
-      document.getElementById('generated').value = Array.from(bytes, value => chars[value % chars.length]).join('');
+      const length = Number(document.getElementById('password-length').value);
+      const sets = [
+        ['gen-upper', 'ABCDEFGHJKLMNPQRSTUVWXYZ'],
+        ['gen-lower', 'abcdefghijkmnopqrstuvwxyz'],
+        ['gen-number', '23456789'],
+        ['gen-symbol', '!@#$%^&*()-_=+[]{}?']
+      ].filter(([id]) => document.getElementById(id).checked).map(([, chars]) => chars);
+      const status = document.getElementById('generator-status');
+      const output = document.getElementById('generated-password');
+      output.value = '';
+      if (!Number.isInteger(length) || length < 8 || length > 128) {
+        status.textContent = 'Choose a password length between 8 and 128.';
+        status.className = 'status bad';
+        return;
+      }
+      if (!sets.length) {
+        status.textContent = 'Select at least one character set.';
+        status.className = 'status bad';
+        return;
+      }
+      if (length < sets.length) {
+        status.textContent = 'Increase the length to include each selected character set.';
+        status.className = 'status bad';
+        return;
+      }
+      const allChars = sets.join('');
+      const chars = sets.map(set => set[randomIndex(set.length)]);
+      while (chars.length < length) chars.push(allChars[randomIndex(allChars.length)]);
+      for (let i = chars.length - 1; i > 0; i--) {
+        const j = randomIndex(i + 1);
+        [chars[i], chars[j]] = [chars[j], chars[i]];
+      }
+      output.value = chars.join('');
+      status.textContent = 'Password generated securely in this browser.';
+      status.className = 'status good';
+    });
+    document.getElementById('copy-password').addEventListener('click', async () => {
+      const output = document.getElementById('generated-password');
+      const status = document.getElementById('generator-status');
+      if (!output.value) {
+        status.textContent = 'Generate a password before copying.';
+        status.className = 'status warn';
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(output.value);
+        status.textContent = 'Password copied to clipboard.';
+        status.className = 'status good';
+      } catch (error) {
+        status.textContent = 'Clipboard access failed. Select and copy the password manually.';
+        status.className = 'status warn';
+      }
+    });
+
+    const encoder = new TextEncoder();
+    const decoder = new TextDecoder();
+    const toBase64 = bytes => {
+      let binary = '';
+      bytes.forEach(byte => { binary += String.fromCharCode(byte); });
+      return btoa(binary);
+    };
+    const fromBase64 = value => Uint8Array.from(atob(value), char => char.charCodeAt(0));
+    const deriveEncryptionKey = async (passphrase, salt) => {
+      const material = await crypto.subtle.importKey('raw', encoder.encode(passphrase), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' },
+        material,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    };
+    document.getElementById('encrypt').addEventListener('click', async () => {
+      const text = document.getElementById('encryption-text').value;
+      const passphrase = document.getElementById('encryption-passphrase').value;
+      const output = document.getElementById('encryption-result');
+      const status = document.getElementById('encryption-status');
+      output.value = '';
+      if (!text.trim()) { status.textContent = 'Please enter some text.'; status.className = 'status warn'; return; }
+      if (text.length > 5000) { status.textContent = 'Text must not exceed 5,000 characters.'; status.className = 'status bad'; return; }
+      if (passphrase.length < 12) { status.textContent = 'Use a passphrase of at least 12 characters.'; status.className = 'status warn'; return; }
+      try {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await deriveEncryptionKey(passphrase, salt);
+        const encrypted = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoder.encode(text));
+        output.value = `PFT1:${toBase64(new Uint8Array([...salt, ...iv, ...new Uint8Array(encrypted)]))}`;
+        status.textContent = 'Encrypted. Save the result and remember the passphrase.';
+        status.className = 'status good';
+      } catch (error) {
+        status.textContent = `Encryption failed: ${error.message}`;
+        status.className = 'status bad';
+      }
+    });
+    document.getElementById('decrypt').addEventListener('click', async () => {
+      const text = document.getElementById('encryption-text').value.trim();
+      const passphrase = document.getElementById('encryption-passphrase').value;
+      const output = document.getElementById('encryption-result');
+      const status = document.getElementById('encryption-status');
+      output.value = '';
+      if (!text || text.length > 7000) { status.textContent = 'Enter a valid encrypted value.'; status.className = 'status warn'; return; }
+      if (passphrase.length < 12) { status.textContent = 'Enter the passphrase of at least 12 characters.'; status.className = 'status warn'; return; }
+      if (!text.startsWith('PFT1:')) { status.textContent = 'This value is not in the browser tool format (PFT1). Flask Fernet values are not compatible.'; status.className = 'status warn'; return; }
+      try {
+        const payload = fromBase64(text.slice(5));
+        if (payload.length < 29) throw new Error('Encrypted value is incomplete.');
+        const salt = payload.slice(0, 16);
+        const iv = payload.slice(16, 28);
+        const key = await deriveEncryptionKey(passphrase, salt);
+        const decrypted = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, payload.slice(28));
+        output.value = decoder.decode(decrypted);
+        status.textContent = 'Text decrypted successfully.';
+        status.className = 'status good';
+      } catch (error) {
+        status.textContent = 'Decryption failed. Check that the value and passphrase are correct.';
+        status.className = 'status bad';
+      }
+    });
+
+    document.getElementById('quiz').addEventListener('submit', event => {
+      event.preventDefault();
+      const answers = { q1: 'b', q2: 'b', q3: 'a', q4: 'b', q5: 'a' };
+      const form = event.currentTarget;
+      const score = Object.entries(answers).filter(([question, answer]) => new FormData(form).get(question) === answer).length;
+      const result = document.getElementById('quiz-result');
+      result.textContent = `You scored ${score} out of ${Object.keys(answers).length}. ${score === 5 ? 'Excellent work!' : 'Review the learning sections and try again.'}`;
+      result.className = `status ${score === 5 ? 'good' : 'warn'}`;
+    });
+    document.getElementById('quiz').addEventListener('reset', () => {
+      const result = document.getElementById('quiz-result');
+      result.textContent = '';
+      result.className = 'status';
     });
   </script>
 </body>
