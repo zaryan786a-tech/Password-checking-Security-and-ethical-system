@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Safety Quiz{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Safety Quiz</h1>
+  <p>Which is the safest response to an unexpected email asking for your password?</p>
+  <button type="button" onclick="document.getElementById('answer').textContent='Correct: never send passwords by email.'">Verify through an official channel</button>
+  <button type="button" onclick="document.getElementById('answer').textContent='Incorrect: never reply with account credentials.'">Reply with your password</button>
+  <p id="answer"></p>
+</div>
+{% endblock %}

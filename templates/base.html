@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Security System{% endblock %}</title>
+  <style>
+    :root { --ink:#16213e; --brand:#1d4ed8; --bg:#eef4ff; --line:#d8e2f3; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; color:var(--ink); background:var(--bg); }
+    nav { display:flex; align-items:center; gap:1rem; padding:.85rem 5%; background:white; border-bottom:1px solid var(--line); }
+    nav a { color:var(--ink); text-decoration:none; font-weight:600; }
+    nav .brand { margin-right:auto; color:var(--brand); }
+    main { width:min(980px,90%); margin:2.5rem auto; }
+    .card { background:white; border:1px solid var(--line); border-radius:14px; padding:1.5rem; box-shadow:0 8px 25px rgba(22,33,62,.06); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin-top:1.5rem; }
+    .tile { padding:1.2rem; border:1px solid var(--line); border-radius:10px; background:white; }
+    .tile a { color:var(--brand); font-weight:700; }
+    label { display:block; margin:.8rem 0 .35rem; font-weight:700; }
+    input, textarea, select { width:100%; padding:.75rem; border:1px solid var(--line); border-radius:8px; font:inherit; }
+    button, .button { display:inline-block; border:0; border-radius:8px; padding:.75rem 1rem; background:var(--brand); color:white; font-weight:700; text-decoration:none; cursor:pointer; }
+    .message { padding:.75rem; border-radius:8px; background:#eef4ff; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { padding:.65rem; border-bottom:1px solid var(--line); text-align:left; }
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <nav>
+    <a class="brand" href="/">Security System</a>
+    {% if session.get("user_id") %}
+      <a href="/password-checker">Tools</a>
+      {% if session.get("role") == "admin" %}<a href="/admin">Admin</a>{% endif %}
+      <a href="/logout">Log out</a>
+    {% else %}
+      <a href="/login">Log in</a>
+      <a href="/register">Register</a>
+    {% endif %}
+  </nav>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

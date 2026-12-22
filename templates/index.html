@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Security Awareness Hub{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Password & Security Awareness</h1>
+  <p>Practice password security, recognize phishing, and learn safer digital habits.</p>
+  {% if session.get("user_id") %}
+  <div class="grid">
+    <div class="tile"><h2>Password Checker</h2><p>Evaluate password strength locally.</p><a href="/password-checker">Open tool</a></div>
+    <div class="tile"><h2>Password Generator</h2><p>Create a strong random password.</p><a href="/password-generator">Generate</a></div>
+    <div class="tile"><h2>Encryption</h2><p>Encrypt and decrypt text.</p><a href="/encryption">Open tool</a></div>
+    <div class="tile"><h2>Safety Quiz</h2><p>Test your security knowledge.</p><a href="/safety-quiz">Take quiz</a></div>
+  </div>
+  {% else %}
+  <p><a class="button" href="/register">Create an account</a> <a class="button" href="/login">Log in</a></p>
+  {% endif %}
+</div>
+{% endblock %}

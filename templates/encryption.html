@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Encryption{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Text Encryption</h1>
+  {% if message %}<p class="message">{{ message }}</p>{% endif %}
+  <form method="post">
+    <label for="text">Text</label><textarea id="text" name="text" rows="5">{{ request.form.get('text','') }}</textarea>
+    <p><button name="action" value="encrypt">Encrypt</button> <button name="action" value="decrypt">Decrypt</button></p>
+  </form>
+  {% if result %}<label for="result">Result</label><textarea id="result" rows="5" readonly>{{ result }}</textarea>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172a">
+  <title>Password Security and Ethical System</title>
+  <style>
+    :root { color-scheme: dark; --bg:#10172a; --panel:#18233f; --line:#29375b; --accent:#67e8f9; --text:#eef4ff; --muted:#aebbd6; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:Inter,system-ui,-apple-system,sans-serif; color:var(--text); background:radial-gradient(circle at top,#1d315e 0,var(--bg) 55%); }
+    nav { display:flex; align-items:center; justify-content:space-between; padding:1rem 5%; border-bottom:1px solid var(--line); background:rgba(16,23,42,.78); backdrop-filter:blur(12px); }
+    nav strong { color:var(--accent); }
+    main { width:min(1040px,92%); margin:3rem auto; }
+    .hero { display:grid; grid-template-columns:1.15fr .85fr; gap:2rem; align-items:center; }
+    h1 { font-size:clamp(2.2rem,6vw,4.6rem); line-height:.98; margin:.2em 0; }
+    h1 span { color:var(--accent); }
+    .muted { color:var(--muted); line-height:1.7; }
+    .panel { background:rgba(24,35,63,.94); border:1px solid var(--line); border-radius:18px; padding:1.35rem; box-shadow:0 20px 60px rgba(0,0,0,.22); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin-top:1.5rem; }
+    label { display:block; margin:.8rem 0 .4rem; font-weight:700; }
+    input { width:100%; border:1px solid var(--line); border-radius:9px; padding:.82rem; background:#0d1428; color:var(--text); font:inherit; }
+    button { border:0; border-radius:9px; padding:.75rem 1rem; background:var(--accent); color:#10213d; font-weight:800; cursor:pointer; }
+    .meter { height:9px; margin-top:.8rem; border-radius:99px; background:#0d1428; overflow:hidden; }
+    .meter div { height:100%; width:0; transition:.25s; background:#ef4444; }
+    .status { min-height:1.5em; margin:.8rem 0 0; font-weight:800; }
+    .tips { margin-top:2rem; }
+    .tip { padding:1.2rem; border:1px solid var(--line); border-radius:14px; background:rgba(24,35,63,.68); }
+    @media (max-width:760px) { .hero { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <nav><strong>Password Security</strong><span>Ethical & safe</span></nav>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="muted">Digital protection toolkit</p>
+        <h1>Secure every <span>password.</span></h1>
+        <p class="muted">Check password strength, generate strong credentials, and learn the warning signs of phishing.</p>
+      </div>
+      <div class="panel">
+        <h2>Password checker</h2>
+        <label for="password">Test a password</label>
+        <input id="password" type="password" autocomplete="new-password" placeholder="Enter a password">
+        <div class="meter" aria-hidden="true"><div id="meter"></div></div>
+        <p id="status" class="status" aria-live="polite">Enter a password to begin</p>
+      </div>
+    </section>
+
+    <section class="grid tips">
+      <article class="tip"><h2>Password generator</h2><p class="muted">Create a random strong password in your browser.</p><button id="generate" type="button">Generate password</button><label for="generated">Generated</label><input id="generated" readonly></article>
+      <article class="tip"><h2>Recognize phishing</h2><p class="muted">Never share passwords or one-time codes. Verify requests through an official channel.</p></article>
+      <article class="tip"><h2>Stay protected</h2><p class="muted">Use unique passwords, enable multi-factor authentication, and keep software updated.</p></article>
+    </section>
+  </main>
+  <script>
+    const password = document.getElementById('password');
+    const meter = document.getElementById('meter');
+    const status = document.getElementById('status');
+    password.addEventListener('input', () => {
+      const value = password.value;
+      if (!value) { meter.style.width='0'; status.textContent='Enter a password to begin'; return; }
+      const checks = [value.length >= 12, /[A-Z]/.test(value), /[a-z]/.test(value), /\d/.test(value), /[^A-Za-z0-9]/.test(value)];
+      const score = checks.filter(Boolean).length;
+      const labels = ['Very weak','Weak','Fair','Good','Strong','Very strong'];
+      const colors = ['#ef4444','#f97316','#eab308','#84cc16','#22c55e','#67e8f9'];
+      meter.style.width = `${score * 20}%`;
+      meter.style.background = colors[score];
+      status.textContent = labels[score];
+      status.style.color = colors[score];
+    });
+
+    document.getElementById('generate').addEventListener('click', () => {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*';
+      const bytes = new Uint32Array(24);
+      crypto.getRandomValues(bytes);
+      document.getElementById('generated').value = Array.from(bytes, value => chars[value % chars.length]).join('');
+    });
+  </script>
+</body>
+</html>
